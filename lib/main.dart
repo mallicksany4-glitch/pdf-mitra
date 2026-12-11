@@ -1,121 +1,204 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const PdfMitraApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class PdfMitraApp extends StatefulWidget {
+  const PdfMitraApp({super.key});
 
-  // This widget is the root of your application.
+  @override
+  State<PdfMitraApp> createState() => _PdfMitraAppState();
+}
+
+class _PdfMitraAppState extends State<PdfMitraApp> {
+  bool isBengali = true;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      debugShowCheckedModeBanner: false,
+      title: 'PDF Mitra',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF0D9488),
+          brightness: Brightness.light,
+        ),
+        useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: HomeScreen(
+        isBengali: isBengali,
+        onToggleLanguage: () {
+          setState(() {
+            isBengali = !isBengali;
+          });
+        },
+      ),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class PdfToolItem {
+  final String bnTitle;
+  final String enTitle;
+  final String bnDesc;
+  final String enDesc;
+  final IconData icon;
+  final Color color;
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  const PdfToolItem({
+    required this.bnTitle,
+    required this.enTitle,
+    required this.bnDesc,
+    required this.enDesc,
+    required this.icon,
+    required this.color,
+  });
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+class HomeScreen extends StatelessWidget {
+  final bool isBengali;
+  final VoidCallback onToggleLanguage;
 
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+  const HomeScreen({
+    super.key,
+    required this.isBengali,
+    required this.onToggleLanguage,
+  });
+
+  static const List<PdfToolItem> tools = [
+    PdfToolItem(bnTitle: 'PDF Merge', enTitle: 'PDF Merge', bnDesc: 'একাধিক PDF একসাথে যুক্ত করুন', enDesc: 'Combine multiple PDFs into one', icon: Icons.merge_type, color: Color(0xFF0D9488)),
+    PdfToolItem(bnTitle: 'PDF Split', enTitle: 'PDF Split', bnDesc: 'PDF পেজ আলাদা করুন', enDesc: 'Split PDF into separate pages', icon: Icons.call_split, color: Color(0xFF2563EB)),
+    PdfToolItem(bnTitle: 'Image to PDF', enTitle: 'Image to PDF', bnDesc: 'ছবি থেকে সহজে PDF বানান', enDesc: 'Convert images into a PDF', icon: Icons.image, color: Color(0xFFD97706)),
+    PdfToolItem(bnTitle: 'PDF Compress', enTitle: 'PDF Compress', bnDesc: 'PDF ফাইলের সাইজ কমান', enDesc: 'Reduce PDF file size', icon: Icons.compress, color: Color(0xFF7C3AED)),
+    PdfToolItem(bnTitle: 'PDF to Image', enTitle: 'PDF to Image', bnDesc: 'PDF পেজ ছবিতে রূপান্তর করুন', enDesc: 'Convert PDF pages to images', icon: Icons.photo_library, color: Color(0xFFDB2777)),
+    PdfToolItem(bnTitle: 'PDF Reader', enTitle: 'PDF Reader', bnDesc: 'সহজে ও দ্রুত PDF পড়ুন', enDesc: 'Read PDFs smoothly', icon: Icons.menu_book, color: Color(0xFF059669)),
+    PdfToolItem(bnTitle: 'Page Reorder', enTitle: 'Page Reorder', bnDesc: 'পেজের ক্রম পরিবর্তন করুন', enDesc: 'Reorder PDF pages easily', icon: Icons.low_priority, color: Color(0xFF4F46E5)),
+    PdfToolItem(bnTitle: 'PDF Rotate', enTitle: 'PDF Rotate', bnDesc: 'PDF পেজ ঘোরান', enDesc: 'Rotate PDF pages', icon: Icons.rotate_right, color: Color(0xFFEA580C)),
+    PdfToolItem(bnTitle: 'Password Protect', enTitle: 'Password Protect', bnDesc: 'PDF-এ পাসওয়ার্ড যুক্ত করুন', enDesc: 'Add password protection', icon: Icons.lock, color: Color(0xFFDC2626)),
+    PdfToolItem(bnTitle: 'PDF Unlock', enTitle: 'PDF Unlock', bnDesc: 'অনুমোদিত ফাইলের লক খুলুন', enDesc: 'Unlock authorized PDF files', icon: Icons.lock_open, color: Color(0xFF0284C7)),
+    PdfToolItem(bnTitle: 'PDF Print', enTitle: 'PDF Print', bnDesc: 'সরাসরি PDF প্রিন্ট করুন', enDesc: 'Print PDF directly', icon: Icons.print, color: Color(0xFF4B5563)),
+    PdfToolItem(bnTitle: 'PDF Share', enTitle: 'PDF Share', bnDesc: 'সহজে PDF শেয়ার করুন', enDesc: 'Share PDF files quickly', icon: Icons.share, color: Color(0xFF16A34A)),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
+    final width = MediaQuery.of(context).size.width;
+    final crossAxisCount = width >= 900 ? 4 : (width >= 600 ? 3 : 2);
+
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
+        title: Row(
           children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+            const Icon(Icons.picture_as_pdf),
+            const SizedBox(width: 8),
+            const Text('PDF Mitra', style: TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
+        actions: [
+          TextButton.icon(
+            onPressed: onToggleLanguage,
+            icon: const Icon(Icons.language),
+            label: Text(isBengali ? 'English' : 'বাংলা'),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1100),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isBengali ? 'সব PDF টুলস এখন একদম বিনামূল্যে!' : 'All PDF Tools Free Forever!',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        isBengali ? 'মোবাইল অ্যাপ ও ওয়েবসাইটে সহজ ও দ্রুত PDF কাজ করুন।' : 'Fast and easy PDF tools for mobile and web.',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  isBengali ? 'জনপ্রিয় PDF টুলস' : 'PDF Tools',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 12),
+                Expanded(
+                  child: GridView.builder(
+                    itemCount: tools.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: crossAxisCount,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      childAspectRatio: 1.05,
+                    ),
+                    itemBuilder: (context, index) {
+                      final item = tools[index];
+                      return Card(
+                        elevation: 1,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(16),
+                          onTap: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(isBengali ? '\${item.bnTitle} শীঘ্রই যুক্ত হচ্ছে!' : '\${item.enTitle} coming soon!'),
+                              ),
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                CircleAvatar(
+                                  radius: 24,
+                                  backgroundColor: item.color.withValues(alpha: 0.14),
+                                  child: Icon(item.icon, color: item.color, size: 26),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  isBengali ? item.bnTitle : item.enTitle,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  isBengali ? item.bnDesc : item.enDesc,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
